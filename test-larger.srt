@@ -1,0 +1,79 @@
+1
+00:00:01,000 --> 00:00:03,000
+Welcome to today's lesson.
+
+2
+00:00:03,500 --> 00:00:05,500
+Today we'll explore
+
+3
+00:00:06,000 --> 00:00:08,000
+the fundamentals of programming.
+
+4
+00:00:08,500 --> 00:00:10,500
+Programming is the art of
+
+5
+00:00:11,000 --> 00:00:13,000
+telling a computer what to do.
+
+6
+00:00:13,500 --> 00:00:15,500
+There are many languages.
+
+7
+00:00:16,000 --> 00:00:18,000
+Some are easy, like Python.
+
+8
+00:00:18,500 --> 00:00:20,500
+Others are more powerful,
+
+9
+00:00:21,000 --> 00:00:23,000
+but harder to master.
+
+10
+00:00:23,500 --> 00:00:25,500
+The best language depends
+
+11
+00:00:26,000 --> 00:00:28,000
+on what you want to build.
+
+12
+00:00:28,500 --> 00:00:30,500
+For web development, JavaScript is great.
+
+13
+00:00:31,000 --> 00:00:33,000
+For data science,
+
+14
+00:00:33,500 --> 00:00:35,500
+Python rules the field.
+
+15
+00:00:36,000 --> 00:00:38,000
+Are you ready to start?
+
+16
+00:00:38,500 --> 00:00:40,500
+Let's write our first
+
+17
+00:00:41,000 --> 00:00:43,000
+hello world program together.
+
+18
+00:00:43,500 --> 00:00:45,500
+It's the traditional way
+
+19
+00:00:46,000 --> 00:00:48,000
+to begin learning any new language.
+
+20
+00:00:48,500 --> 00:00:50,500
+Good luck on your journey!

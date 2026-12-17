@@ -1,0 +1,103 @@
+1
+00:00:01,000 --> 00:00:03,000
+<i>Welcome to the lesson.</i>
+
+2
+00:00:03,500 --> 00:00:05,500
+♪ Intro music ♪
+
+3
+00:00:06,000 --> 00:00:08,000
+Today we'll learn
+
+4
+00:00:08,500 --> 00:00:10,500
+about <b>programming basics</b>.
+
+5
+00:00:11,000 --> 00:00:13,000
+Let's begin.
+
+6
+00:00:13,500 --> 00:00:15,500
+{\an8}A program is
+
+7
+00:00:16,000 --> 00:00:18,000
+a set of instructions.
+
+8
+00:00:18,500 --> 00:00:20,500
+These instructions tell
+
+9
+00:00:21,000 --> 00:00:23,000
+the computer what to do.
+
+10
+00:00:23,500 --> 00:00:25,500
+For example.
+
+11
+00:00:26,000 --> 00:00:28,000
+We can write a program
+
+12
+00:00:28,500 --> 00:00:30,500
+that prints "Hello, World!".
+
+13
+00:00:31,000 --> 00:00:33,000
+This is the first program
+
+14
+00:00:33,500 --> 00:00:35,500
+most programmers write.
+
+15
+00:00:36,000 --> 00:00:38,000
+Yes.
+
+16
+00:00:38,500 --> 00:00:40,500
+Programs can be complex.
+
+17
+00:00:41,000 --> 00:00:43,000
+But every complex program
+
+18
+00:00:43,500 --> 00:00:45,500
+is built from simple parts.
+
+19
+00:00:46,000 --> 00:00:48,000
+Perfect.
+
+20
+00:00:48,500 --> 00:00:50,500
+Now let's see some code.
+
+21
+00:00:51,000 --> 00:00:53,000
+Variables hold values
+
+22
+00:00:53,500 --> 00:00:55,500
+that can change over time.
+
+23
+00:00:56,000 --> 00:00:58,000
+Functions perform actions
+
+24
+00:00:58,500 --> 00:01:00,500
+when you call them.
+
+25
+00:01:01,000 --> 00:01:03,000
+Thank you.
+
+26
+00:01:03,500 --> 00:01:05,500
+See you in the next lesson.

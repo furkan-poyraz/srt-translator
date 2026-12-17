@@ -1,0 +1,19 @@
+1
+00:00:01,000 --> 00:00:03,000
+Hello there, my friend.
+
+2
+00:00:03,500 --> 00:00:06,000
+I want to tell you
+
+3
+00:00:06,500 --> 00:00:09,000
+something important about
+
+4
+00:00:09,500 --> 00:00:12,000
+the history of computers.
+
+5
+00:00:12,500 --> 00:00:15,000
+Are you ready to listen?

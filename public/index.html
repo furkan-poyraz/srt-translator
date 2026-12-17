@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>SRT/VTT → Türkçe Çevirmen</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="top-toolbar">
+  <button class="top-btn" id="pause-btn" title="Çalışan işleri duraklat / devam ettir" aria-label="Duraklat/Devam">⏸</button>
+  <button class="top-btn" id="global-menu-btn" title="Tüm geçmiş için işlemler" aria-label="Genel işlemler">⋮</button>
+  <button class="theme-toggle" id="theme-toggle" title="Tema değiştir (açık → koyu → mavi)" aria-label="Tema değiştir">
+    <span class="ico-moon">🌙</span>
+    <span class="ico-sun">☀️</span>
+    <span class="ico-blue">💧</span>
+  </button>
+</div>
+
+<div class="global-menu" id="global-menu">
+  <div class="global-menu-item" id="gmenu-download-all">⬇ Tümünü indir (zip)</div>
+  <div class="history-menu-divider"></div>
+  <div class="global-menu-item danger" id="gmenu-delete-all">🗑 Tümünü sil</div>
+</div>
+
+<div class="layout">
+  <aside class="history-panel">
+    <h2>📚 Geçmiş</h2>
+    <button class="history-menu-btn" id="history-menu-btn" title="Menü">☰</button>
+    <div id="history-list">
+      <div class="hist-empty">Yükleniyor...</div>
+    </div>
+    <div class="resize-handle" id="resize-handle" title="Genişliği ayarla"></div>
+  </aside>
+
+  <main>
+    <h1>SRT/VTT → Türkçe Çevirmen</h1>
+    <p class="sub">Lokal, batch'li çeviri. Cümleler <code>[2-3-4]</code> gibi tag'lerle birleştirilir, çevrilir, oranlı geri bölünür.</p>
+
+    <div class="upload-row">
+      <div class="card">
+        <div id="drop" class="drop">
+          <span class="drop-icon">📄</span>
+          <p>SRT veya VTT dosyasını buraya sürükleyin</p>
+          <p>veya <strong>tıklayıp seçin</strong></p>
+          <input type="file" id="file" accept=".srt,.vtt" multiple hidden>
+        </div>
+        <div class="controls">
+          <label>Maks token: <input type="number" id="maxTokens" min="500" max="8000" step="100" value="2000"></label>
+          <label>Maks cümle: <input type="number" id="maxSentences" min="5" max="50" value="20"></label>
+          <span>(her batch'te hangisi önce dolarsa)</span>
+        </div>
+        <div class="controls controls-check">
+          <label class="checkbox-label" title="Whisper transkripsiyonundaki olası hataları (homofon, isim) bağlamdan düzelt. Her batch için ek 1 LLM çağrısı (~2× maliyet). Seçili değilse v2c üretilmez.">
+            <input type="checkbox" id="correctFirst">
+            <span>Bağlam kontrolü (Whisper düzeltmesi — v2 → v2c)</span>
+          </label>
+        </div>
+      </div>
+      <aside class="queue-panel" id="queue-panel">
+        <div class="queue-handle" id="queue-handle" title="Genişliği ayarla"></div>
+        <h2>🕒 Sırada</h2>
+        <div id="pending-list"></div>
+        <div id="queue-empty" class="queue-empty">
+          Henüz yüklenmiş dosya yok.<br>
+          <span class="queue-hint">SRT/VTT yüklediğinde burada görünür.</span>
+        </div>
+      </aside>
+    </div>
+
+    <div id="status" class="card hidden" style="position:relative">
+      <button id="status-close" class="card-close" title="Kapat (çeviri arka planda devam eder)">×</button>
+      <h3 style="margin-top:0">İlerleme</h3>
+      <div class="info-grid" id="info-grid"></div>
+      <progress id="bar" value="0" max="100"></progress>
+      <div id="counter"></div>
+      <div class="log" id="log"></div>
+      <div class="log corrections-log hidden" id="corrections-log">
+        <div class="head">🔍 Whisper Düzeltmeleri (v2 → v2c)</div>
+      </div>
+    </div>
+
+    <div id="downloads" class="card hidden">
+      <h3 style="margin-top:0">İndirilebilir Dosyalar</h3>
+      <div class="downloads" id="links"></div>
+      <div class="legend">
+        <strong>v1</strong> orijinal &nbsp;·&nbsp;
+        <strong>v2</strong> cümleye gruplanmış EN (<code>[2-3-4]</code>) &nbsp;·&nbsp;
+        <strong>v3</strong> gruplanmış TR &nbsp;·&nbsp;
+        <strong>v4</strong> blok-blok ayrılmış TR (damgasız) &nbsp;·&nbsp;
+        <strong>v5</strong> final TR + zaman damgaları
+      </div>
+    </div>
+
+    <div class="footer">Yerel sunucu — http://localhost:3737</div>
+
+    <div id="viewer-card" class="card viewer-card hidden">
+      <div class="viewer-head">
+        <span class="viewer-title" id="viewer-title"></span>
+        <div class="viewer-mode-row" id="viewer-mode-row">
+          <button class="viewer-mode-btn active" data-mode="single">Tek</button>
+          <button class="viewer-mode-btn" data-mode="v2v2c" title="Whisper düzeltmeleri (sadece değişen)">v2 ↔ v2c</button>
+          <button class="viewer-mode-btn" data-mode="v2v3" title="Cümle bazlı karşılaştırma EN ↔ TR">v2 ↔ v3</button>
+          <button class="viewer-mode-btn" data-mode="v1v5" title="Blok bazlı karşılaştırma EN ↔ TR">v1 ↔ v5</button>
+        </div>
+        <button class="viewer-close" id="viewer-close" title="Kapat">×</button>
+      </div>
+      <pre class="viewer-content" id="viewer-content"></pre>
+      <div class="viewer-sxs hidden" id="viewer-sxs"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Hamburger menu (body-level: free from history-panel overflow clipping) -->
+<div class="history-menu" id="history-menu">
+  <div class="history-menu-item has-submenu">
+    Sırala
+    <div class="history-submenu">
+      <div class="history-submenu-item" data-sort="modified-desc">Son değişen</div>
+      <div class="history-submenu-item" data-sort="modified-asc">İlk değişen</div>
+      <div class="history-submenu-item" data-sort="alpha-asc">A → Z</div>
+      <div class="history-submenu-item" data-sort="alpha-desc">Z → A</div>
+    </div>
+  </div>
+  <div class="history-menu-divider"></div>
+  <div class="history-menu-item" id="menu-new-folder">+ Yeni klasör</div>
+  <div class="history-menu-item" id="menu-select">☑ Seç</div>
+  <div class="history-menu-item" id="menu-folder-select">📁 Klasör seç</div>
+</div>
+
+<!-- Floating 3-dot action buttons -->
+<button class="select-fab" id="select-fab" title="İşlemler">⋮</button>
+<div class="select-fab-menu" id="select-fab-menu">
+  <div class="select-fab-item" id="fab-download">⬇ İndir (zip)</div>
+  <div class="select-fab-item" id="fab-delete">🗑 Sil</div>
+  <div class="history-menu-divider"></div>
+  <div class="select-fab-item" id="fab-cancel">✕ Seçimi iptal</div>
+</div>
+
+<button class="folder-fab" id="folder-fab" title="Klasör işlemleri">⋮</button>
+<div class="folder-fab-menu" id="folder-fab-menu">
+  <div class="folder-fab-item danger" id="folder-fab-delete">🗑 Sil (içerikleriyle)</div>
+  <div class="history-menu-divider"></div>
+  <div class="folder-fab-item" id="folder-fab-cancel">✕ Seçimi iptal</div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

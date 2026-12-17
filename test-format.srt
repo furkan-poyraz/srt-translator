@@ -1,0 +1,31 @@
+1
+00:00:01,000 --> 00:00:03,000
+<i>Hello there, my friend.</i>
+
+2
+00:00:03,500 --> 00:00:05,500
+♪ Music playing in the background ♪
+
+3
+00:00:06,000 --> 00:00:08,000
+Today we'll explore
+
+4
+00:00:08,500 --> 00:00:10,500
+<b>the fundamentals</b> of programming.
+
+5
+00:00:11,000 --> 00:00:13,000
+{\an8}Programming is the art
+
+6
+00:00:13,500 --> 00:00:15,500
+of telling a <i>computer</i> what to do.
+
+7
+00:00:16,000 --> 00:00:18,000
+Thank you.
+
+8
+00:00:18,500 --> 00:00:20,500
+Are you ready to start?

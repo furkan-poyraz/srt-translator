@@ -1,0 +1,208 @@
+/* ============ DESIGN TOKENS ============ */
+:root {
+  /* Surfaces */
+  --bg-page: #fffbe6;
+  --bg-surface: #ffffff;        /* card, panel, dropdown */
+  --bg-elevated: #f5f5f5;       /* hover state on menus */
+  --bg-control: #f4f4f4;        /* top toolbar buttons */
+  --bg-input: #ffffff;
+  --bg-folder: #f4ecc6;
+  --bg-folder-hover: #ede4b0;
+  --bg-folder-count: #ffffff;
+  --bg-pending: #fffef5;
+  --bg-pending-queued: #f0f6ff;
+  --bg-pending-status: #e8f1fb;
+  --bg-issue: #fff8d6;
+  --bg-issue-hover: #fff3a8;
+  --bg-selected: #e8f1fb;
+  --bg-drop-hover: #eef6ff;
+  --bg-viewer: #000000;
+  --bg-log: #1e1e1e;
+  --bg-code: #eeeeee;
+  --bg-paused: #ffe6c0;
+  --bg-history-menu-btn-hover: #f0e8b8;
+  --bg-drag-over: #fff3a8;
+  --hover-overlay: rgba(0,0,0,0.045);
+  --hover-overlay-hist: rgba(0,0,0,0.045);
+
+  /* Text */
+  --text-primary: #222222;
+  --text-heading: #333333;
+  --text-secondary: #555555;
+  --text-tertiary: #666666;
+  --text-muted: #888888;
+  --text-very-muted: #999999;
+  --text-faint: #aaaaaa;
+  --text-on-accent: #ffffff;
+  --text-viewer: #f0f0f0;
+  --text-log: #d4d4d4;
+  --text-issue: #8a6d20;
+  --text-issue-reason: #8a6d20;
+  --text-sub: #666666;
+  --text-h2: #555555;
+  --text-hist-name: #2d2d2d;
+  --text-folder-name: #555555;
+  --text-folder-toggle: #888888;
+  --text-top-btn: #444444;
+  --text-counter: #555555;
+
+  /* Borders */
+  --border-soft: #eeeeee;
+  --border-default: #e0e0e0;
+  --border-strong: #b0b0b0;
+  --border-card: #e8e2c0;
+  --border-issue: #f0d97a;
+  --border-pending: #e8dfa5;
+  --border-pending-queued: #b3cfff;
+  --border-input: #dddddd;
+  --border-paused: #f0c070;
+  --border-drag-over: #d4a017;
+  --border-viewer: #444444;
+  --border-log-item: #333333;
+
+  /* Accents */
+  --accent: #4a90e2;
+  --accent-hover: #357abd;
+  --accent-strong: #2a3a55;
+  --link-rename: #4a90e2;
+  --success: #16a34a;
+  --success-hover: #128a3f;
+  --v5: #2e8b57;
+  --v5-hover: #246b43;
+  --warning: #d97706;
+  --warning-hover: #b45309;
+  --danger: #c0392b;
+  --danger-hover: #a83323;
+  --danger-soft: #d9534f;
+  --danger-strong: #e74c3c;
+  --resize-hover: rgba(74, 144, 226, 0.35);
+
+  /* Log palette (dark VSCode-ish, same in both themes) */
+  --log-head: #9cdcfe;
+  --log-batch-head: #c586c0;
+  --log-fallback: #dcdcaa;
+  --log-src: #ce9178;
+  --log-tgt: #b5cea8;
+  --log-err: #f48771;
+  --log-pending: #808080;
+  --log-dict: #4ec9b0;
+  --log-cache: #d7ba7d;
+  --log-retry: #ce9178;
+
+  /* Shadows */
+  --shadow-soft: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-medium: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-strong: 0 4px 16px rgba(0,0,0,0.25);
+  --shadow-menu: 0 6px 20px rgba(0,0,0,0.18);
+  --shadow-dropdown: 0 4px 16px rgba(0,0,0,0.12);
+  --shadow-fab-badge: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Themes apply to <html> too — so <html>'s own bg uses the right variable. */
+html.dark { --bg-page: #1a1a25; }
+html.blue { --bg-page: #f0f9ff; }
+
+body.blue {
+  /* Light blue / sky palette */
+  --bg-page: #f0f9ff;            /* very pale azure */
+  --bg-surface: #ffffff;
+  --bg-elevated: #e0f2fe;        /* sky 100 */
+  --bg-control: #cce8f5;
+  --bg-input: #ffffff;
+  --bg-folder: #bae6fd;          /* sky 200 */
+  --bg-folder-hover: #a0d4f0;
+  --bg-folder-count: #ffffff;
+  --bg-pending: #f3faff;
+  --bg-pending-queued: #dcf0fb;
+  --bg-pending-status: #cce8f5;
+  --bg-issue: #fef9c3;
+  --bg-issue-hover: #fef08a;
+  --bg-selected: #bae6fd;
+  --bg-drop-hover: #e0f2fe;
+  --bg-history-menu-btn-hover: #bae6fd;
+  --bg-drag-over: #fde68a;
+
+  --text-primary: #0c2a3e;       /* deep navy for body text */
+  --text-heading: #0e3a59;
+  --text-secondary: #2a5a7a;
+  --text-tertiary: #345d7a;
+  --text-folder-name: #0e3a59;
+  --text-hist-name: #0e3a59;
+  --text-h2: #0c4a6e;
+  --text-counter: #0c4a6e;
+
+  --border-default: #93cef0;
+  --border-card: #93cef0;
+  --border-input: #b8dcf2;
+  --border-soft: #dbeefa;
+  --border-pending: #93cef0;
+  --border-pending-queued: #7dc4e8;
+
+  --accent: #0284c7;             /* sky 600 — vibrant but readable */
+  --accent-hover: #0369a1;
+  --link-rename: #0284c7;
+  --v5: #0c5680;                 /* deep navy for v5 download */
+  --v5-hover: #094768;
+  --resize-hover: rgba(2, 132, 199, 0.35);
+}
+
+body.dark {
+  --bg-page: #1a1a25;
+  --bg-surface: #252535;
+  --bg-elevated: #3a3a50;
+  --bg-control: #2a2a3a;
+  --bg-input: #2a2a3a;
+  --bg-folder: #2e2e45;
+  --bg-folder-hover: #383852;
+  --bg-folder-count: #1a1a25;
+  --bg-pending: #2a2618;
+  --bg-pending-queued: #1a2438;
+  --bg-pending-status: #2a3a55;
+  --bg-issue: #3a2f1a;
+  --bg-issue-hover: #443720;
+  --bg-selected: #2a3a55;
+  --bg-drop-hover: #2a2a40;
+  --bg-code: #2a2a3a;
+  --bg-paused: #4a3820;
+  --bg-history-menu-btn-hover: #3a3a50;
+  --bg-drag-over: #4a4030;
+  --hover-overlay: rgba(255,255,255,0.06);
+  --hover-overlay-hist: rgba(255,255,255,0.06);
+
+  --text-primary: #e8e8e8;
+  --text-heading: #f0f0f0;
+  --text-secondary: #c0c0c0;
+  --text-tertiary: #b0b0b0;
+  --text-muted: #999999;
+  --text-very-muted: #888888;
+  --text-faint: #777777;
+  --text-issue: #fcd34d;
+  --text-issue-reason: #d0c0a0;
+  --text-sub: #a8a8b8;
+  --text-h2: #c0c0c0;
+  --text-hist-name: #d8d8d8;
+  --text-folder-name: #d0d0d0;
+  --text-folder-toggle: #888888;
+  --text-top-btn: #d0d0d0;
+  --text-counter: #c0c0c0;
+
+  --border-soft: #3a3a50;
+  --border-default: #3a3a50;
+  --border-strong: #4a4a60;
+  --border-card: #3a3a50;
+  --border-issue: #6a5530;
+  --border-pending: #4a4030;
+  --border-pending-queued: #3a4858;
+  --border-input: #3a3a50;
+  --border-paused: #6a5030;
+  --border-drag-over: #fbbf24;
+  --border-viewer: #3a3a50;
+
+  --accent: #6ba8f5;
+  --accent-hover: #5a90d8;
+  --link-rename: #6ba8f5;
+  --danger: #e57c6e;
+  --danger-hover: #f87171;
+  --danger-soft: #f87171;
+  --resize-hover: rgba(107, 168, 245, 0.35);
+}
